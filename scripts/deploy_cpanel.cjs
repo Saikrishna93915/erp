@@ -200,56 +200,48 @@ async function main() {
   const distDir = path.join(rootDir, 'dist');
   let zipPath = path.join(rootDir, 'erp_dist.zip');
 
-  // If zip does not exist but dist exists, package it
-  if (!fs.existsSync(zipPath)) {
-    if (!fs.existsSync(distDir)) {
-      console.log('Building project...');
-      execSync('npm run build', { cwd: rootDir, stdio: 'inherit' });
+  // Always package the freshest dist into erp_dist.zip
+  if (fs.existsSync(zipPath)) {
+    try { fs.unlinkSync(zipPath); } catch (e) {}
+  }
+  if (!fs.existsSync(distDir)) {
+    console.log('Building project...');
+    execSync('npm run build', { cwd: rootDir, stdio: 'inherit' });
+  }
+  console.log('Packaging dist into erp_dist.zip (excluding static .mp4 already hosted on cPanel)...');
+  const mp4Files = [];
+  const mediaDir = path.join(distDir, 'media');
+  if (fs.existsSync(mediaDir)) {
+    const files = fs.readdirSync(mediaDir);
+    for (const f of files) {
+      if (f.endsWith('.mp4')) {
+        const src = path.join(mediaDir, f);
+        const temp = path.join(rootDir, '.temp_mp4_' + f);
+        try {
+          fs.renameSync(src, temp);
+          mp4Files.push({ src, temp });
+        } catch (e) {}
+      }
     }
-    console.log('Packaging dist into erp_dist.zip...');
+  }
+
+  try {
     if (process.platform === 'win32') {
       execSync(`powershell -Command "Compress-Archive -Path '${distDir}\\*' -DestinationPath '${zipPath}' -Force"`, { stdio: 'inherit' });
     } else {
       execSync(`cd "${distDir}" && zip -r "${zipPath}" .`, { stdio: 'inherit' });
     }
+  } finally {
+    for (const item of mp4Files) {
+      try {
+        fs.renameSync(item.temp, item.src);
+      } catch (e) {}
+    }
   }
 
-  // Ensure public/.htaccess content exists in case zip missed dot-files
-  const htaccessContent = `<IfModule mod_rewrite.c>
-  RewriteEngine On
-  RewriteBase /
-  RewriteRule ^index\\.html$ - [L]
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule . /index.html [L]
-</IfModule>
-
-<IfModule mod_mime.c>
-  AddType application/xml .xml
-  AddType text/plain .txt
-  AddType image/x-icon .ico
-  AddType image/png .png
-</IfModule>
-
-<IfModule mod_expires.c>
-  ExpiresActive On
-  ExpiresDefault "access plus 1 month"
-  ExpiresByType text/html "access plus 0 seconds"
-  ExpiresByType application/xml "access plus 1 day"
-  ExpiresByType text/plain "access plus 1 day"
-  ExpiresByType text/css "access plus 1 year"
-  ExpiresByType application/javascript "access plus 1 year"
-  ExpiresByType image/x-icon "access plus 1 year"
-  ExpiresByType image/jpeg "access plus 1 year"
-  ExpiresByType image/png "access plus 1 year"
-  ExpiresByType image/webp "access plus 1 year"
-  ExpiresByType video/mp4 "access plus 1 year"
-</IfModule>
-
-<IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css application/javascript application/json application/xml
-</IfModule>
-`;
+  // Keep remote .htaccess synced with public/.htaccess (includes _seo route rewrites)
+  const localHtaccessPath = path.join(rootDir, 'public', '.htaccess');
+  const htaccessContent = fs.readFileSync(localHtaccessPath, 'utf8');
 
   // 1. Upload unzipper script
   const unzipperPhp = `<?php

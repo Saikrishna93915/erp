@@ -42,6 +42,7 @@ import {
 } from "@/content/plans";
 import { useSiteContent } from "@/lib/content";
 import { usePageMeta } from "@/lib/seo";
+import { SEO_ROUTES } from "@/content/seoRoutes";
 import { cn, formatInr } from "@/lib/utils";
 
 // 5-Step Customer Onboarding & Delivery Journey
@@ -265,10 +266,9 @@ export default function PricingPage() {
   const [activeWebPageTab, setActiveWebPageTab] = useState(0);
 
   usePageMeta({
-    title: "Pricing & School Digital Growth Packages | IEP Schools",
-    description:
-      "More than school software. IEP Schools provides complete school management ERP, professional school website development, and digital marketing services to help your institution grow.",
-    path: "/pricing",
+    title: SEO_ROUTES.pricing.title,
+    description: SEO_ROUTES.pricing.description,
+    path: SEO_ROUTES.pricing.canonicalPath,
   });
 
   const corePlans = plans.filter((plan) =>
@@ -322,12 +322,12 @@ export default function PricingPage() {
                 Complete Digital Education Ecosystem
               </span>
 
-              <h1 className="mt-5 text-2xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-[3.2rem] xl:text-[3.6rem] leading-[1.12] break-words">
-                More Than School Software.{" "}
-                <span className="block bg-gradient-to-r from-[#A78BFA] via-[#C084FC] to-[#F472B6] bg-clip-text text-transparent">
-                  Your Complete Digital Growth Partner.
-                </span>
+              <h1 className="mt-5 text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.5rem] leading-[1.1]">
+                {SEO_ROUTES.pricing.h1}
               </h1>
+              <p className="mt-2 text-lg sm:text-2xl font-extrabold bg-gradient-to-r from-[#A78BFA] via-[#C084FC] to-[#F472B6] bg-clip-text text-transparent">
+                More Than School Software. Your Complete Digital Growth Partner.
+              </p>
 
               <p className="mt-5 text-sm leading-relaxed text-purple-100/80 sm:text-lg sm:leading-8">
                 From managing everyday school operations to building your digital presence and reaching more parents, IEP Schools provides the technology, tools and services to help your institution grow.

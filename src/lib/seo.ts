@@ -8,7 +8,14 @@ interface PageMeta {
   noIndex?: boolean;
 }
 
-const siteUrl = (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/$/, "");
+const siteUrl =
+  (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/$/, "") ||
+  "https://erp.iepsolutions.in";
+
+function normalizeCanonicalUrl(path: string): string {
+  const cleanPath = path === "/" ? "/" : `/${path.replace(/^\/+|\/+$/g, "")}`;
+  return `${siteUrl}${cleanPath}`;
+}
 
 function upsertMeta(attr: "name" | "property", key: string, content: string) {
   let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
@@ -20,11 +27,17 @@ function upsertMeta(attr: "name" | "property", key: string, content: string) {
   el.setAttribute("content", content);
 }
 
-function upsertLink(rel: string, href: string) {
-  let el = document.head.querySelector<HTMLLinkElement>(`link[rel="${rel}"]`);
+function upsertCanonical(href: string) {
+  const existing = document.head.querySelectorAll<HTMLLinkElement>('link[rel="canonical"]');
+  if (existing.length > 1) {
+    for (let i = 1; i < existing.length; i += 1) {
+      existing[i].remove();
+    }
+  }
+  let el = existing[0];
   if (!el) {
     el = document.createElement("link");
-    el.setAttribute("rel", rel);
+    el.setAttribute("rel", "canonical");
     document.head.appendChild(el);
   }
   el.setAttribute("href", href);
@@ -48,9 +61,9 @@ export function usePageMeta({ title, description, path, noIndex = false }: PageM
     upsertMeta("name", "robots", noIndex ? "noindex, nofollow" : "index, follow");
 
     if (siteUrl) {
-      const url = `${siteUrl}${path}`;
+      const url = normalizeCanonicalUrl(path);
       upsertMeta("property", "og:url", url);
-      upsertLink("canonical", url);
+      upsertCanonical(url);
     }
 
     return () => {

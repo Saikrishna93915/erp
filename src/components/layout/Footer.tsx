@@ -15,7 +15,8 @@ import { Logo } from "@/components/brand/Logo";
 import { useSiteContent } from "@/lib/content";
 
 const productLinks = [
-  { label: "Features", to: "/features" },
+  { label: "School Management System", to: "/school-management-system" },
+  { label: "Features Explorer", to: "/features" },
   { label: "Solutions & Portals", to: "/solutions" },
   { label: "Applications", to: "/applications" },
   { label: "Pricing & Plans", to: "/pricing" },

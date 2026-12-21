@@ -23,6 +23,7 @@ import { CtaBand } from "@/components/ui/CtaBand";
 import { portals } from "@/content/portals";
 import { roleMatrix } from "@/content/applications";
 import { usePageMeta } from "@/lib/seo";
+import { SEO_ROUTES } from "@/content/seoRoutes";
 import { cn } from "@/lib/utils";
 
 const mobileLabels: Record<string, string> = {
@@ -59,10 +60,9 @@ export default function PortalsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
 
   usePageMeta({
-    title: "School Solutions & Workspaces | IEP Schools",
-    description:
-      "One automation platform, multiple school operations. Tailored solutions for school owners, principals, administrators, teachers, accountants, transport managers, and parents.",
-    path: "/solutions",
+    title: SEO_ROUTES.solutions.title,
+    description: SEO_ROUTES.solutions.description,
+    path: SEO_ROUTES.solutions.canonicalPath,
   });
 
   const selectedId = useMemo(() => {
@@ -83,14 +83,9 @@ export default function PortalsPage() {
       <PageHero
         className="solutions-page-hero"
         backgroundImage="/media/Images/Futuristic%20School%20Portal%20Network.png"
-        eyebrow="Solutions for Every School Role"
-        title={
-          <>
-            One Automation Platform.{" "}
-            <span className="text-gradient">Multiple School Operations.</span>
-          </>
-        }
-        description="Whether you manage a small school or a growing educational institution, IEP Schools helps organize and automate your everyday workflows."
+        eyebrow="Role-Based School Portals"
+        title={SEO_ROUTES.solutions.h1}
+        description="Whether you manage a small school or a growing educational institution, IEP Schools equips school owners, administrators, principals, teachers, accountants and parents in one connected system."
         breadcrumb="Solutions"
         benefits={solutionHeroBenefits}
         aside={

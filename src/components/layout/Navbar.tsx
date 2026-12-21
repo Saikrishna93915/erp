@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, NavLink, useLocation } from "react-router-dom";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import {
   ArrowRight,
   BookOpen,
@@ -30,49 +30,57 @@ const featureLinks = [
   {
     title: "Admissions & Enrollment",
     description: "Multi-step registration, KYC documents, and fee payment",
-    href: "/features#module-administration",
+    href: "/features?module=administration#interactive-explorer-panel",
+    moduleId: "administration",
     icon: School,
   },
   {
     title: "Student Information",
     description: "Profiles, academic histories, emergency contacts, and documents",
-    href: "/features#module-students",
+    href: "/features?module=students#interactive-explorer-panel",
+    moduleId: "students",
     icon: GraduationCap,
   },
   {
     title: "Attendance & Leaves",
     description: "Daily marking, automated SMS/WhatsApp alerts, and leave workflows",
-    href: "/features#module-attendance",
+    href: "/features?module=attendance#interactive-explorer-panel",
+    moduleId: "attendance",
     icon: CalendarCheck,
   },
   {
     title: "Fee & Finance Management",
     description: "Fee structures, counter collection, receipts, and offline ledger",
-    href: "/features#module-finance",
+    href: "/features?module=finance#interactive-explorer-panel",
+    moduleId: "finance",
     icon: Wallet,
   },
   {
     title: "Academics & Timetable",
     description: "Class & teacher timetables, syllabus tracking, and classroom scheduling",
-    href: "/features#module-academics",
+    href: "/features?module=academics#interactive-explorer-panel",
+    moduleId: "academics",
     icon: BookOpen,
   },
   {
     title: "Transport & Fleet GPS",
     description: "Buses, driver assignments, route stops, and student passenger rosters",
-    href: "/features#module-transport",
+    href: "/features?module=transport#interactive-explorer-panel",
+    moduleId: "transport",
     icon: Bus,
   },
   {
     title: "Student ID Cards & Studio",
     description: "Template library, visual designer, photo cropping & QR verification",
-    href: "/features#module-id-cards",
+    href: "/features?module=id-cards#interactive-explorer-panel",
+    moduleId: "id-cards",
     icon: IdCard,
   },
   {
     title: "Inventory & School Store",
     description: "Stock ledger, size variants, supplier POs, GRN & counter POS",
-    href: "/features#module-inventory",
+    href: "/features?module=inventory#interactive-explorer-panel",
+    moduleId: "inventory",
     icon: Boxes,
   },
 ];
@@ -154,16 +162,60 @@ const applicationLinks = [
 
 export function Navbar() {
   const { site } = useSiteContent();
+  const navigate = useNavigate();
   const [open, setOpen] = useState(false);
+  const [mobileFeaturesOpen, setMobileFeaturesOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const dropdownTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const isHoverSuppressedRef = useRef<boolean>(false);
+  const suppressDropdownRef = useRef<NodeJS.Timeout | null>(null);
   const location = useLocation();
   const isLightHeroPage = false;
   const isTransparentAtTop = !scrolled;
 
+  const handleSelectFeatureModule = (moduleId?: string) => {
+    setActiveDropdown(null);
+    setOpen(false);
+    document.body.style.overflow = "";
+
+    // Temporarily suppress hover re-trigger while cursor is over the trigger area
+    isHoverSuppressedRef.current = true;
+    if (suppressDropdownRef.current) clearTimeout(suppressDropdownRef.current);
+    suppressDropdownRef.current = setTimeout(() => {
+      isHoverSuppressedRef.current = false;
+    }, 600);
+
+    const performSmoothScroll = () => {
+      const el = document.getElementById("interactive-explorer-panel");
+      if (el) {
+        const yOffset = -90;
+        const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
+        window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+      }
+    };
+
+    if (moduleId) {
+      window.dispatchEvent(
+        new CustomEvent("iep:select-module", { detail: { moduleId } })
+      );
+    }
+
+    if (location.pathname === "/features") {
+      performSmoothScroll();
+      setTimeout(performSmoothScroll, 80);
+      setTimeout(performSmoothScroll, 250);
+    } else {
+      const targetUrl = moduleId
+        ? `/features?module=${moduleId}#interactive-explorer-panel`
+        : `/features#interactive-explorer-panel`;
+      navigate(targetUrl);
+    }
+  };
+
   useEffect(() => {
     setOpen(false);
+    setMobileFeaturesOpen(false);
     setActiveDropdown(null);
   }, [location.pathname, location.hash]);
 
@@ -188,6 +240,7 @@ export function Navbar() {
   }, [open]);
 
   const handleMouseEnter = (menu: string) => {
+    if (isHoverSuppressedRef.current) return;
     if (dropdownTimeoutRef.current) {
       clearTimeout(dropdownTimeoutRef.current);
     }
@@ -258,12 +311,10 @@ return (
               <button
                 type="button"
                 className={cn(
-                  "flex items-center gap-1 rounded-full px-3 py-2 text-[13px] font-semibold text-slate-600 transition-colors hover:text-navy-900",
+                  "flex items-center gap-1 rounded-full px-3 py-2 text-[13px] font-semibold text-slate-600 transition-colors hover:text-navy-900 cursor-pointer",
                   activeDropdown === "features" && "text-navy-900",
                 )}
-                onClick={() =>
-                  setActiveDropdown(activeDropdown === "features" ? null : "features")
-                }
+                onClick={() => handleSelectFeatureModule()}
               >
                 Features
                 <ChevronDown
@@ -282,7 +333,13 @@ return (
                         <Link
                           key={item.title}
                           to={item.href}
-                          className="group flex items-start gap-3 rounded-xl p-2.5 transition-colors hover:bg-purple-50/80"
+                          onClick={(e) => {
+                            if (location.pathname === "/features") {
+                              e.preventDefault();
+                            }
+                            handleSelectFeatureModule(item.moduleId);
+                          }}
+                          className="group flex items-start gap-3 rounded-xl p-2.5 transition-colors hover:bg-purple-50/80 cursor-pointer"
                         >
                           <div className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-purple-100/70 text-purple-700 transition-colors group-hover:bg-purple-600 group-hover:text-white">
                             <item.icon className="h-4 w-4" />
@@ -299,14 +356,24 @@ return (
                       ))}
                     </div>
                     <div className="mt-3 flex items-center justify-between border-t border-border pt-2.5 text-xs">
-                      <span className="text-[11px] font-medium text-slate-500">
-                        20+ integrated school modules built in
-                      </span>
                       <Link
-                        to="/features"
-                        className="inline-flex items-center gap-1 font-bold text-purple-700 hover:text-purple-800"
+                        to="/school-management-system"
+                        onClick={() => setActiveDropdown(null)}
+                        className="text-[11px] font-bold text-violet-700 hover:underline"
                       >
-                        Explore all features
+                        School Management System →
+                      </Link>
+                      <Link
+                        to="/features#interactive-explorer-panel"
+                        onClick={(e) => {
+                          if (location.pathname === "/features") {
+                            e.preventDefault();
+                          }
+                          handleSelectFeatureModule();
+                        }}
+                        className="inline-flex items-center gap-1 font-bold text-purple-700 hover:text-purple-800 cursor-pointer"
+                      >
+                        Explore all 22 modules
                         <ArrowRight className="h-3 w-3" />
                       </Link>
                     </div>
@@ -584,18 +651,87 @@ return (
               Home
               <ArrowRight className="h-4 w-4 opacity-40" />
             </NavLink>
-            <NavLink
-              to="/features"
-              className={({ isActive }) =>
-                cn(
-                  "flex items-center justify-between rounded-2xl px-4 py-3 text-sm font-bold text-navy-900",
-                  isActive ? "bg-purple-50 text-purple-700" : "hover:bg-slate-50",
-                )
-              }
-            >
-              Features
-              <ArrowRight className="h-4 w-4 opacity-40" />
-            </NavLink>
+            {/* Features Mobile Section with Accordion */}
+            <div className="rounded-2xl border border-border/70 overflow-hidden bg-slate-50/50">
+              <div className="flex items-center justify-between px-4 py-3">
+                <Link
+                  to="/features#interactive-explorer-panel"
+                  onClick={(e) => {
+                    if (location.pathname === "/features") {
+                      e.preventDefault();
+                    }
+                    handleSelectFeatureModule();
+                  }}
+                  className="flex-1 text-sm font-bold text-navy-900 hover:text-purple-700"
+                >
+                  Features Explorer (22 Modules)
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setMobileFeaturesOpen(!mobileFeaturesOpen)}
+                  className="p-1.5 rounded-lg text-slate-500 hover:text-navy-900 hover:bg-slate-200/50"
+                  aria-label="Toggle modules menu"
+                >
+                  <ChevronDown
+                    className={cn(
+                      "h-4 w-4 transition-transform duration-200",
+                      mobileFeaturesOpen && "rotate-180 text-purple-600"
+                    )}
+                  />
+                </button>
+              </div>
+
+              {mobileFeaturesOpen && (
+                <div className="border-t border-border/70 bg-white p-2.5 grid gap-1.5">
+                  <div className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-purple-600">
+                    Quick Jump to ERP Module
+                  </div>
+                  {featureLinks.map((item) => (
+                    <Link
+                      key={item.title}
+                      to={item.href}
+                      onClick={(e) => {
+                        if (location.pathname === "/features") {
+                          e.preventDefault();
+                        }
+                        handleSelectFeatureModule(item.moduleId);
+                      }}
+                      className="flex items-center gap-2.5 rounded-xl p-2 text-xs font-semibold text-slate-800 hover:bg-purple-50 hover:text-purple-700 transition-colors cursor-pointer"
+                    >
+                      <div className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-purple-100 text-purple-700">
+                        <item.icon className="h-3.5 w-3.5" />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="font-bold text-navy-900 leading-tight">{item.title}</p>
+                        <p className="text-[10px] text-slate-500 truncate">{item.description}</p>
+                      </div>
+                    </Link>
+                  ))}
+
+                  <div className="pt-2 mt-1 border-t border-border/70 flex flex-col gap-1 px-1">
+                    <Link
+                      to="/features#interactive-explorer-panel"
+                      onClick={(e) => {
+                        if (location.pathname === "/features") {
+                          e.preventDefault();
+                        }
+                        handleSelectFeatureModule();
+                      }}
+                      className="text-xs font-bold text-purple-700 hover:underline py-1"
+                    >
+                      Explore all 22 modules below →
+                    </Link>
+                    <Link
+                      to="/school-management-system"
+                      onClick={() => setOpen(false)}
+                      className="text-[11px] font-bold text-violet-700 hover:underline py-1"
+                    >
+                      School Management System Guide →
+                    </Link>
+                  </div>
+                </div>
+              )}
+            </div>
             <NavLink
               to="/portals"
               className={({ isActive }) =>

@@ -1,0 +1,145 @@
+{
+  "siteUrl": "https://erp.iepsolutions.in",
+  "routes": [
+    {
+      "key": "home",
+      "path": "/",
+      "slug": "index",
+      "title": "School Management ERP for Indian Schools | IEP Schools",
+      "description": "Manage admissions, attendance, exams, fees, transport and school communication in one school management ERP built for Indian schools.",
+      "h1": "School Management ERP for Indian Schools",
+      "canonicalPath": "/",
+      "inSitemap": true
+    },
+    {
+      "key": "schoolManagementSystem",
+      "path": "/school-management-system",
+      "slug": "school-management-system",
+      "title": "School Management System for Schools | IEP Schools",
+      "description": "See how IEP Schools helps schools manage daily administration, academic operations, student records and communication in one system.",
+      "h1": "School Management System for Schools",
+      "canonicalPath": "/school-management-system",
+      "inSitemap": true
+    },
+    {
+      "key": "features",
+      "path": "/features",
+      "slug": "features",
+      "title": "School ERP Features: Fees, Attendance & Exams | IEP Schools",
+      "description": "Explore school ERP features for admissions, attendance, examinations, fees, transport, communication and school administration.",
+      "h1": "School ERP Features",
+      "canonicalPath": "/features",
+      "inSitemap": true
+    },
+    {
+      "key": "pricing",
+      "path": "/pricing",
+      "slug": "pricing",
+      "title": "School ERP Pricing for Indian Schools | IEP Schools",
+      "description": "Explore IEP Schools plans for school management software, websites and digital growth. Review the included services and request details.",
+      "h1": "School ERP Pricing",
+      "canonicalPath": "/pricing",
+      "inSitemap": true
+    },
+    {
+      "key": "solutions",
+      "path": "/solutions",
+      "slug": "solutions",
+      "title": "School ERP Solutions for Schools | IEP Schools",
+      "description": "Find tools for school owners, administrators, principals, teachers, accountants and parents in one connected school ERP.",
+      "h1": "School ERP Solutions for Every School Role",
+      "canonicalPath": "/solutions",
+      "inSitemap": true
+    },
+    {
+      "key": "applications",
+      "path": "/applications",
+      "slug": "applications",
+      "title": "School Applications | Web, Mobile & Windows | IEP Schools",
+      "description": "Access your school on the device that works for you. Connect your school operations through browser-based web ERP, parent mobile application, and dedicated Windows finance tool.",
+      "h1": "Access Your School. On the Device That Works for You.",
+      "canonicalPath": "/applications",
+      "inSitemap": true
+    },
+    {
+      "key": "hosting",
+      "path": "/hosting",
+      "slug": "hosting",
+      "title": "Dedicated School Hosting | IEP Schools",
+      "description": "Run your school automation platform in a dedicated hosting environment. 6 GB RAM, 10 GB storage and unlimited bandwidth included in our free offer with upgradeable cloud capacity.",
+      "h1": "Dedicated School Hosting for Your ERP",
+      "canonicalPath": "/hosting",
+      "inSitemap": true
+    },
+    {
+      "key": "tutorials",
+      "path": "/tutorials",
+      "slug": "tutorials",
+      "title": "School ERP Tutorials & Learning Centre | IEP Schools",
+      "description": "Master every feature of IEP Schools with video walkthroughs, role-based training paths, and step-by-step guides for admissions, attendance, fees, exams and transport.",
+      "h1": "Master Every Feature. Build a Smarter School.",
+      "canonicalPath": "/tutorials",
+      "inSitemap": true
+    },
+    {
+      "key": "customize",
+      "path": "/customize",
+      "slug": "customize",
+      "title": "Customization | IEP Schools",
+      "description": "IEP Schools customization: branding, academic structure, roles, fee receipts, reports, workflows and integrations, scoped and quoted before work begins.",
+      "h1": "Your school's workflow. Scoped, not improvised.",
+      "canonicalPath": "/customize",
+      "inSitemap": true
+    },
+    {
+      "key": "about",
+      "path": "/about",
+      "slug": "about",
+      "title": "About Us | Making Everyday School Operations Smarter | IEP Schools",
+      "description": "IEP Schools simplifies school administration through connected technology and practical automation. From admissions and attendance to academics, finance, communication, and reporting, our platform helps schools manage everyday operations more efficiently.",
+      "h1": "Making Everyday School Operations Smarter.",
+      "canonicalPath": "/about",
+      "inSitemap": true
+    },
+    {
+      "key": "contact",
+      "path": "/contact",
+      "slug": "contact",
+      "title": "Contact & Institutional Demo | IEP Schools",
+      "description": "Connect with the IEP Schools team to discuss school management automation, request a live interactive ERP demo, or get assistance with your school's dedicated cloud instance.",
+      "h1": "Connect With IEP Schools",
+      "canonicalPath": "/contact",
+      "inSitemap": true
+    },
+    {
+      "key": "faq",
+      "path": "/faq",
+      "slug": "faq",
+      "title": "FAQ | IEP Schools",
+      "description": "Answers about IEP Schools pricing, hosting, available features, library, Windows finance app, online payments, mobile access, data and security.",
+      "h1": "Frequently Asked Questions",
+      "canonicalPath": "/faq",
+      "inSitemap": true
+    },
+    {
+      "key": "portalsAlias",
+      "path": "/portals",
+      "slug": "portals",
+      "title": "School ERP Solutions for Schools | IEP Schools",
+      "description": "Find tools for school owners, administrators, principals, teachers, accountants and parents in one connected school ERP.",
+      "h1": "School ERP Solutions for Every School Role",
+      "canonicalPath": "/solutions",
+      "inSitemap": false
+    },
+    {
+      "key": "featuresShowcaseAlias",
+      "path": "/features/showcase",
+      "slug": "features-showcase",
+      "title": "School ERP Features: Fees, Attendance & Exams | IEP Schools",
+      "description": "Explore school ERP features for admissions, attendance, examinations, fees, transport, communication and school administration.",
+      "h1": "School ERP Features",
+      "canonicalPath": "/features",
+      "inSitemap": false
+    }
+  ]
+}

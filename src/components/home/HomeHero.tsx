@@ -117,7 +117,7 @@ const heroFeatureCards: HeroFeatureCardItem[] = [
     title: "Student & Admission",
     description: "Manage student records and admissions.",
     icon: GraduationCap,
-    href: "/features#module-students",
+    href: "/features?module=students#interactive-explorer-panel",
     badge: "KYC & Admissions",
   },
   {
@@ -125,7 +125,7 @@ const heroFeatureCards: HeroFeatureCardItem[] = [
     title: "Smart Attendance",
     description: "Track attendance and notify parents.",
     icon: CalendarCheck,
-    href: "/features#module-attendance",
+    href: "/features?module=attendance#interactive-explorer-panel",
     badge: "Biometric & App",
   },
   {
@@ -133,7 +133,7 @@ const heroFeatureCards: HeroFeatureCardItem[] = [
     title: "Fee & Finance",
     description: "Manage fee collection, receipts and ledgers.",
     icon: Wallet,
-    href: "/features#module-finance",
+    href: "/features?module=finance#interactive-explorer-panel",
     badge: "Counter POS & Online",
   },
   {
@@ -141,7 +141,7 @@ const heroFeatureCards: HeroFeatureCardItem[] = [
     title: "Academic Management",
     description: "Manage examinations, results and timetables.",
     icon: BookOpen,
-    href: "/features#module-academics",
+    href: "/features?module=academics#interactive-explorer-panel",
     badge: "CBSE Report Cards",
   },
 ];
@@ -423,24 +423,17 @@ export function HomeHero({ erpLoginUrl, onWatchDemo }: HomeHeroProps) {
                 </motion.div>
 
                 {/* Main Heading */}
-                <h1 className="mt-5 font-display text-3xl font-extrabold leading-[1.08] tracking-[-0.04em] text-white text-balance sm:mt-6 sm:text-5xl md:text-6xl lg:text-[4rem] xl:text-[4.25rem]">
-                  <motion.span
-                    initial="hidden"
-                    animate="visible"
-                    variants={fadeUp(0.15)}
-                    className="block text-white [text-shadow:0_3px_16px_rgba(0,0,0,0.9),0_1px_3px_rgba(0,0,0,0.8)]"
-                  >
-                    One Smart Platform.
-                  </motion.span>
-                  <motion.span
-                    initial="hidden"
-                    animate="visible"
-                    variants={fadeUp(0.26)}
-                    className="mt-1 block bg-gradient-to-r from-purple-300 via-pink-300 to-violet-200 bg-clip-text text-transparent drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]"
-                  >
-                    Complete School Automation.
-                  </motion.span>
+                <h1 className="mt-5 font-display text-3xl font-extrabold leading-[1.08] tracking-[-0.04em] text-white text-balance sm:mt-6 sm:text-5xl md:text-6xl lg:text-[3.75rem] xl:text-[4rem] [text-shadow:0_3px_16px_rgba(0,0,0,0.9),0_1px_3px_rgba(0,0,0,0.8)]">
+                  School Management ERP for Indian Schools
                 </h1>
+                <motion.p
+                  initial="hidden"
+                  animate="visible"
+                  variants={fadeUp(0.24)}
+                  className="mt-2 font-display text-xl font-extrabold tracking-tight bg-gradient-to-r from-purple-300 via-pink-300 to-violet-200 bg-clip-text text-transparent drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)] sm:text-2xl md:text-3xl"
+                >
+                  One Smart Platform. Complete School Automation.
+                </motion.p>
 
                 {/* Full Product Description */}
                 <motion.p
@@ -605,6 +598,10 @@ export function HomeHero({ erpLoginUrl, onWatchDemo }: HomeHeroProps) {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {!introVisible && (
+        <h1 className="sr-only">School Management ERP for Indian Schools</h1>
+      )}
 
       {/* =========================================================================
           AUDIO UNLOCK BANNER (Appears if browser autoplay policy gated sound on cold load)

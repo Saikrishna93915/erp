@@ -15,6 +15,7 @@ const TutorialsPage = lazy(() => import("@/pages/TutorialsPage"));
 const AboutPage = lazy(() => import("@/pages/AboutPage"));
 const ContactPage = lazy(() => import("@/pages/ContactPage"));
 const FaqPage = lazy(() => import("@/pages/FaqPage"));
+const SchoolManagementSystemPage = lazy(() => import("@/pages/SchoolManagementSystemPage"));
 const NotFoundPage = lazy(() => import("@/pages/NotFoundPage"));
 
 function PageLoader() {
@@ -54,6 +55,7 @@ export default function App() {
               <Route path="about" element={<AboutPage />} />
               <Route path="contact" element={<ContactPage />} />
               <Route path="faq" element={<FaqPage />} />
+              <Route path="school-management-system" element={<SchoolManagementSystemPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Route>
           </Routes>

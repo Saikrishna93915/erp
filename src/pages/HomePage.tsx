@@ -37,6 +37,7 @@ import { FinanceMockup } from "@/components/mockups/Mockups";
 import { HomeHero } from "@/components/home/HomeHero";
 import { useSiteContent } from "@/lib/content";
 import { usePageMeta, useStructuredData } from "@/lib/seo";
+import { SEO_ROUTES } from "@/content/seoRoutes";
 import { cn, formatInr } from "@/lib/utils";
 import { featureModules, features } from "@/content/modules";
 import { portals } from "@/content/portals";
@@ -82,10 +83,9 @@ export default function HomePage() {
   const [overviewOpen, setOverviewOpen] = useState(false);
 
   usePageMeta({
-    title: `${site.productName} | School Management ERP`,
-    description:
-      "One integrated platform for Indian schools: admissions, attendance, exams, fees, transport and communication. Explore verified features, role portals, pricing and the Free plan.",
-    path: "/",
+    title: SEO_ROUTES.home.title,
+    description: SEO_ROUTES.home.description,
+    path: SEO_ROUTES.home.canonicalPath,
   });
 
   const schema = useMemo(
@@ -279,7 +279,7 @@ export default function HomePage() {
               return (
                 <Reveal key={module.id} delay={index * 40} className="animate-fade-up">
                   <Link
-                    to={`/features#module-${module.id}`}
+                    to={`/features?module=${module.id}#interactive-explorer-panel`}
                     className="group flex h-full flex-col rounded-[1.5rem] border border-border bg-white p-5 shadow-card card-hover"
                   >
                     <div className="flex items-start justify-between gap-2">
@@ -515,7 +515,7 @@ export default function HomePage() {
               checkout is not available today.
             </div>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Button to="/features#module-finance" variant="secondary">
+              <Button to="/features?module=finance#interactive-explorer-panel" variant="secondary">
                 Finance features
                 <ArrowRight className="h-4 w-4" />
               </Button>
