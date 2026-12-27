@@ -22,6 +22,26 @@
       "inSitemap": true
     },
     {
+      "key": "freeSchoolErp",
+      "path": "/free-school-erp",
+      "slug": "free-school-erp",
+      "title": "Free School ERP Software in India | IEP Schools",
+      "description": "Free school ERP for Indian schools with up to 200 students: admissions, attendance, fees, exams and a parent app. See the exact limits and what costs extra.",
+      "h1": "Free School ERP Software for Indian Schools",
+      "canonicalPath": "/free-school-erp",
+      "inSitemap": true
+    },
+    {
+      "key": "fedenaAlternative",
+      "path": "/fedena-alternative",
+      "slug": "fedena-alternative",
+      "title": "Fedena Alternative for Small Indian Schools | IEP Schools",
+      "description": "Compare IEP Schools and Fedena on published price, student limits, mobile app and modules, including where Fedena is the better choice.",
+      "h1": "A Fedena Alternative for Small Indian Schools",
+      "canonicalPath": "/fedena-alternative",
+      "inSitemap": true
+    },
+    {
       "key": "features",
       "path": "/features",
       "slug": "features",

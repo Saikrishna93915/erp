@@ -4,8 +4,8 @@
 
 [[redirects]]
   from = "/*"
-  to = "/index.html"
-  status = 200
+  to = "/_seo/_not-found.html"
+  status = 404
 
 [[headers]]
   for = "/*"

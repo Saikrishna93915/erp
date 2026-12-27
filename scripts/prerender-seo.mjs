@@ -1,12 +1,13 @@
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, "..");
 const DIST_DIR = path.join(ROOT_DIR, "dist");
 const SEO_DIR = path.join(DIST_DIR, "_seo");
+const SSR_DIR = path.join(ROOT_DIR, "node_modules", ".prerender");
 const SEO_CONFIG_PATH = path.join(ROOT_DIR, "src", "content", "seoRoutes.json");
 
 function escapeHtml(value) {
@@ -25,21 +26,7 @@ function replaceTag(html, regex, replacement, label) {
   return html.replace(regex, replacement);
 }
 
-function buildPreRenderBody(route, navLinks) {
-  const navHtml = navLinks
-    .map((item) => `<a href="${escapeHtml(item.path)}">${escapeHtml(item.label)}</a>`)
-    .join(" · ");
-
-  return [
-    `<div id="root"><main style="max-width:960px;margin:0 auto;padding:48px 24px;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#0f172a">`,
-    `<h1>${escapeHtml(route.h1)}</h1>`,
-    `<p>${escapeHtml(route.description)}</p>`,
-    `<nav aria-label="Primary">${navHtml}</nav>`,
-    `</main></div>`,
-  ].join("");
-}
-
-function applyRouteSeo(baseHtml, route, siteUrl, navLinks) {
+function applyRouteSeo(baseHtml, route, siteUrl, rendered) {
   const canonicalPath = route.canonicalPath === "/" ? "/" : `/${route.canonicalPath.replace(/^\/+|\/+$/g, "")}`;
   const canonicalUrl = `${siteUrl}${canonicalPath}`;
   const safeTitle = escapeHtml(route.title);
@@ -93,14 +80,20 @@ function applyRouteSeo(baseHtml, route, siteUrl, navLinks) {
   html = replaceTag(
     html,
     /<div\s+id=["']root["']><\/div>/i,
-    buildPreRenderBody(route, navLinks),
+    () => `<div id="root" data-prerendered="${escapeHtml(route.path)}">${rendered.html}</div>`,
     '<div id="root"></div>',
   );
 
-  return html;
+  const schemas = rendered.schemas
+    .map(
+      (json) =>
+        `<script type="application/ld+json" data-prerendered-schema>${json.replace(/</g, "\\u003c")}</script>`,
+    )
+    .join("");
+  return html.replace("</head>", () => `${schemas}</head>`);
 }
 
-function main() {
+async function main() {
   const indexHtmlPath = path.join(DIST_DIR, "index.html");
   if (!fs.existsSync(indexHtmlPath)) {
     throw new Error(`Missing built HTML at ${indexHtmlPath}. Run vite build first.`);
@@ -111,15 +104,17 @@ function main() {
   const routes = Array.isArray(config.routes) ? config.routes : [];
   const baseHtml = fs.readFileSync(indexHtmlPath, "utf8");
 
-  const navLinks = routes
-    .filter((r) => r.inSitemap)
-    .map((r) => ({ path: r.path, label: r.h1 }));
+  const { render } = await import(pathToFileURL(path.join(SSR_DIR, "entry-server.js")).href);
 
   fs.mkdirSync(SEO_DIR, { recursive: true });
 
   let count = 0;
   for (const route of routes) {
-    const outHtml = applyRouteSeo(baseHtml, route, siteUrl, navLinks);
+    const rendered = await render(route.path);
+    if (!rendered.html.includes("<h1")) {
+      throw new Error(`prerender-seo: ${route.path} rendered without an <h1>`);
+    }
+    const outHtml = applyRouteSeo(baseHtml, route, siteUrl, rendered);
     if (route.path === "/") {
       fs.writeFileSync(indexHtmlPath, outHtml, "utf8");
     } else {
@@ -129,7 +124,18 @@ function main() {
     count += 1;
   }
 
-  console.log(`✅ [prerender-seo] Generated static SEO HTML shells for ${count} routes.`);
+  const notFoundRoute = {
+    path: "/404",
+    canonicalPath: "/",
+    title: "Page not found | IEP Schools",
+    description: "The page you requested could not be found.",
+  };
+  const notFoundHtml = applyRouteSeo(baseHtml, notFoundRoute, siteUrl, await render("/404"))
+    .replace(/<link rel="canonical"[^>]*>/, "")
+    .replace(/<meta name="robots"[^>]*>/, '<meta name="robots" content="noindex, follow" />');
+  fs.writeFileSync(path.join(SEO_DIR, "_not-found.html"), notFoundHtml, "utf8");
+
+  console.log(`✅ [prerender-seo] Prerendered ${count} routes and the 404 page.`);
 }
 
-main();
+await main();

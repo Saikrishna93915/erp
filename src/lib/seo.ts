@@ -72,8 +72,17 @@ export function usePageMeta({ title, description, path, noIndex = false }: PageM
   }, [title, description, path, noIndex]);
 }
 
+/** JSON-LD collected while prerendering; drained per page by entry-server.tsx. */
+export const prerenderedSchemas = new Set<string>();
+
 export function useStructuredData(data: Record<string, unknown> | null) {
+  if (import.meta.env.SSR && data) prerenderedSchemas.add(JSON.stringify(data));
+
   useEffect(() => {
+    // The live page now owns its structured data; drop the prerendered copy.
+    document.head
+      .querySelectorAll("script[data-prerendered-schema]")
+      .forEach((node) => node.remove());
     if (!data) return;
     const script = document.createElement("script");
     script.type = "application/ld+json";

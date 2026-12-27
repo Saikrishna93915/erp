@@ -8,11 +8,11 @@
   RewriteCond %{REQUEST_URI} ^/([a-z0-9-]+)/?$
   RewriteCond %{DOCUMENT_ROOT}/_seo/%1.html -f
   RewriteRule ^ /_seo/%1.html [L]
-
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule . /index.html [L]
 </IfModule>
+
+# Every real page has a prerendered file above; anything else is a genuine 404.
+# New pages must be added to src/content/seoRoutes.json or they will 404 here.
+ErrorDocument 404 /_seo/_not-found.html
 
 <IfModule mod_mime.c>
   AddType application/xml .xml

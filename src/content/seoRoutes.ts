@@ -25,6 +25,8 @@ function requireRoute(key: string): SeoRouteMeta {
 export const SEO_ROUTES = {
   home: requireRoute("home"),
   schoolManagementSystem: requireRoute("schoolManagementSystem"),
+  freeSchoolErp: requireRoute("freeSchoolErp"),
+  fedenaAlternative: requireRoute("fedenaAlternative"),
   features: requireRoute("features"),
   pricing: requireRoute("pricing"),
   solutions: requireRoute("solutions"),

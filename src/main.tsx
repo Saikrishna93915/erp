@@ -1,10 +1,26 @@
 import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
-import App from "./App";
+import { createRoot, hydrateRoot } from "react-dom/client";
+import { BrowserRouter } from "react-router-dom";
+import App, { preloadPage } from "./App";
 import "./index.css";
 
-createRoot(document.getElementById("root")!).render(
+const container = document.getElementById("root")!;
+const app = (
   <StrictMode>
-    <App />
-  </StrictMode>,
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
+  </StrictMode>
 );
+
+// Prerendered HTML is built without a query string, so pages opened with one
+// (e.g. /contact?plan=free) render fresh to pick up their parameters.
+const prerendered = container.dataset.prerendered;
+const currentPath = window.location.pathname.replace(/\/+$/, "") || "/";
+if (prerendered && !window.location.search && (prerendered === currentPath || prerendered === "/404")) {
+  const hydrate = () => hydrateRoot(container, app);
+  // If the download fails, hydrate anyway and let the lazy route retry.
+  preloadPage(currentPath).then(hydrate, hydrate);
+} else {
+  createRoot(container).render(app);
+}

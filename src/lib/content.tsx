@@ -1,5 +1,6 @@
 import {
   createContext,
+  startTransition,
   useContext,
   useEffect,
   useMemo,
@@ -179,7 +180,8 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
       .then((response) => (response.ok ? response.json() : null))
       .then((data) => {
         if (data && typeof data === "object") {
-          setOverrides(data as SiteOverrides);
+          // A transition lets React finish hydrating the prerendered page first.
+          startTransition(() => setOverrides(data as SiteOverrides));
         }
       })
       .catch(() => {

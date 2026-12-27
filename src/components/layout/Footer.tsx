@@ -16,6 +16,8 @@ import { useSiteContent } from "@/lib/content";
 
 const productLinks = [
   { label: "School Management System", to: "/school-management-system" },
+  { label: "Free School ERP", to: "/free-school-erp" },
+  { label: "Fedena Alternative", to: "/fedena-alternative" },
   { label: "Features Explorer", to: "/features" },
   { label: "Solutions & Portals", to: "/solutions" },
   { label: "Applications", to: "/applications" },

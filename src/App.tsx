@@ -1,22 +1,67 @@
 import { lazy, Suspense } from "react";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { Route, Routes } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { SiteContentProvider } from "@/lib/content";
 
-const HomePage = lazy(() => import("@/pages/HomePage"));
-const FeaturesPage = lazy(() => import("@/pages/FeaturesPage"));
-const FeatureShowcasePage = lazy(() => import("@/pages/FeatureShowcasePage"));
-const PortalsPage = lazy(() => import("@/pages/PortalsPage"));
-const ApplicationsPage = lazy(() => import("@/pages/ApplicationsPage"));
-const HostingPage = lazy(() => import("@/pages/HostingPage"));
-const PricingPage = lazy(() => import("@/pages/PricingPage"));
-const CustomizePage = lazy(() => import("@/pages/CustomizePage"));
-const TutorialsPage = lazy(() => import("@/pages/TutorialsPage"));
-const AboutPage = lazy(() => import("@/pages/AboutPage"));
-const ContactPage = lazy(() => import("@/pages/ContactPage"));
-const FaqPage = lazy(() => import("@/pages/FaqPage"));
-const SchoolManagementSystemPage = lazy(() => import("@/pages/SchoolManagementSystemPage"));
-const NotFoundPage = lazy(() => import("@/pages/NotFoundPage"));
+const pages = {
+  HomePage: () => import("@/pages/HomePage"),
+  FeaturesPage: () => import("@/pages/FeaturesPage"),
+  FeatureShowcasePage: () => import("@/pages/FeatureShowcasePage"),
+  PortalsPage: () => import("@/pages/PortalsPage"),
+  ApplicationsPage: () => import("@/pages/ApplicationsPage"),
+  HostingPage: () => import("@/pages/HostingPage"),
+  PricingPage: () => import("@/pages/PricingPage"),
+  CustomizePage: () => import("@/pages/CustomizePage"),
+  TutorialsPage: () => import("@/pages/TutorialsPage"),
+  AboutPage: () => import("@/pages/AboutPage"),
+  ContactPage: () => import("@/pages/ContactPage"),
+  FaqPage: () => import("@/pages/FaqPage"),
+  SchoolManagementSystemPage: () => import("@/pages/SchoolManagementSystemPage"),
+  FreeSchoolErpPage: () => import("@/pages/FreeSchoolErpPage"),
+  FedenaAlternativePage: () => import("@/pages/FedenaAlternativePage"),
+  NotFoundPage: () => import("@/pages/NotFoundPage"),
+};
+
+const HomePage = lazy(pages.HomePage);
+const FeaturesPage = lazy(pages.FeaturesPage);
+const FeatureShowcasePage = lazy(pages.FeatureShowcasePage);
+const PortalsPage = lazy(pages.PortalsPage);
+const ApplicationsPage = lazy(pages.ApplicationsPage);
+const HostingPage = lazy(pages.HostingPage);
+const PricingPage = lazy(pages.PricingPage);
+const CustomizePage = lazy(pages.CustomizePage);
+const TutorialsPage = lazy(pages.TutorialsPage);
+const AboutPage = lazy(pages.AboutPage);
+const ContactPage = lazy(pages.ContactPage);
+const FaqPage = lazy(pages.FaqPage);
+const SchoolManagementSystemPage = lazy(pages.SchoolManagementSystemPage);
+const FreeSchoolErpPage = lazy(pages.FreeSchoolErpPage);
+const FedenaAlternativePage = lazy(pages.FedenaAlternativePage);
+const NotFoundPage = lazy(pages.NotFoundPage);
+
+const pageByPath: Record<string, keyof typeof pages> = {
+  "/": "HomePage",
+  "/features": "FeaturesPage",
+  "/features/showcase": "FeatureShowcasePage",
+  "/solutions": "PortalsPage",
+  "/portals": "PortalsPage",
+  "/applications": "ApplicationsPage",
+  "/hosting": "HostingPage",
+  "/pricing": "PricingPage",
+  "/customize": "CustomizePage",
+  "/tutorials": "TutorialsPage",
+  "/about": "AboutPage",
+  "/contact": "ContactPage",
+  "/faq": "FaqPage",
+  "/school-management-system": "SchoolManagementSystemPage",
+  "/free-school-erp": "FreeSchoolErpPage",
+  "/fedena-alternative": "FedenaAlternativePage",
+};
+
+/** Downloads the page's code before hydration, so the prerendered page never flashes to the loader. */
+export function preloadPage(path: string) {
+  return pages[pageByPath[path] ?? "NotFoundPage"]();
+}
 
 function PageLoader() {
   return (
@@ -35,9 +80,9 @@ function PageLoader() {
   );
 }
 
+// The router is supplied by main.tsx (browser) and entry-server.tsx (build-time prerender).
 export default function App() {
   return (
-    <BrowserRouter>
       <SiteContentProvider>
         <Suspense fallback={<PageLoader />}>
           <Routes>
@@ -56,11 +101,12 @@ export default function App() {
               <Route path="contact" element={<ContactPage />} />
               <Route path="faq" element={<FaqPage />} />
               <Route path="school-management-system" element={<SchoolManagementSystemPage />} />
+              <Route path="free-school-erp" element={<FreeSchoolErpPage />} />
+              <Route path="fedena-alternative" element={<FedenaAlternativePage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Route>
           </Routes>
         </Suspense>
       </SiteContentProvider>
-    </BrowserRouter>
   );
 }
