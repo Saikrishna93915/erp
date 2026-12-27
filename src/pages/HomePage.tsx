@@ -910,7 +910,7 @@ export default function HomePage() {
                   Configure Custom Plan
                   <ArrowRight className="h-4 w-4" />
                 </Button>
-                <Button to="/hosting" variant="outline" size="sm" className="border-white/20 text-white hover:bg-white/10 text-xs">
+                <Button to="/hosting" variant="light" size="sm" className="text-xs">
                   Compare Specifications
                 </Button>
               </div>
@@ -966,7 +966,7 @@ export default function HomePage() {
                   Request Custom Plan
                   <ArrowRight className="h-4 w-4" />
                 </Button>
-                <Button to="/hosting" variant="outline" size="sm" className="border-white/20 text-white hover:bg-white/10 text-xs">
+                <Button to="/hosting" variant="light" size="sm" className="text-xs">
                   View Hosting Specifications
                 </Button>
               </div>

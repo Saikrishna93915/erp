@@ -378,9 +378,9 @@ export default function PricingPage() {
 
                 <Button
                   to="/contact?topic=consultation&source=pricing"
-                  variant="outline"
+                  variant="light"
                   size="lg"
-                  className="w-full sm:w-auto justify-center border-purple-400/40 text-purple-200 hover:bg-white/10 hover:text-white"
+                  className="w-full sm:w-auto justify-center"
                 >
                   <CalendarDays className="h-4 w-4" />
                   Book a Consultation
@@ -1236,7 +1236,7 @@ export default function PricingPage() {
                 </p>
               </div>
             </div>
-            <Button to="/hosting" variant="outline" size="sm" className="border-white/30 text-white hover:bg-white/10">
+            <Button to="/hosting" variant="light" size="sm">
               Explore Hosting Specs
               <ArrowRight className="h-4 w-4" />
             </Button>
