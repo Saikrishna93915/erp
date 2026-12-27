@@ -34,15 +34,15 @@ export const applicationChannels: ApplicationChannel[] = [
     description:
       "A role-based mobile experience for families, teachers, transport drivers, and leadership, built with React Native and Expo.",
     capabilities: [
-      "Parent mobile companion with attendance, report cards, fee receipts, and homework notices",
-      "Teacher mobile classroom hub with 1-tap roll call, mark entry, and student profiles",
-      "Administrative and Principal oversight on the go with real-time KPI alerts",
-      "Driver companion with route schedules, student passenger manifests, and trip logging",
-      "Real-time push notifications and Socket.IO live synchronization",
+      "Redesigned Parent & Student apps (Expo SDK 54 & React Native 0.81.5) with attendance, report cards, timetables, certificates & fees",
+      "Teacher mobile hub with lesson plans, period attendance marking, class rosters & study materials",
+      "Driver Safety Companion with persistent background GPS tracking, pre-trip checklists, camera incident evidence & One-Tap Emergency SOS",
+      "Real-time Firebase Cloud Messaging (FCM) push notifications & Socket.IO synchronization across Android, iOS & Web",
+      "Floating Ask AI school assistant & Admin-governed 1-to-1 Smart Messaging with contact search",
     ],
     access:
-      "Cross-platform React Native mobile app available for verified school accounts on Android and iOS devices.",
-    note: "Includes offline state caching, biometric authentication, and instant background sync.",
+      "Cross-platform Expo SDK 54 / React Native 0.81.5 mobile app available for verified school accounts on Android and iOS devices.",
+    note: "Includes Android foreground-service GPS persistence, offline retry buffering, SecureStore encrypted sessions, and deep-link alert routing.",
     cta: "Explore Mobile App",
     ctaHref: "/contact?topic=mobile-app",
   },
@@ -82,8 +82,8 @@ export const roleMatrix = [
 ];
 
 export const accessNotes = [
-  "Multi-platform synchronization ensures all records entered on Web, Desktop, or Mobile sync instantly in real time.",
-  "Mobile application is optimized for Android & iOS with intuitive glassmorphism UI and biometric security.",
-  "Role-based permissions automatically tailor screens and privileges to each authorized user.",
-  "Offline resilience and auto-retry buffers prevent data loss during temporary network drops.",
+  "Multi-platform synchronization ensures all records entered on Web, Desktop, or Mobile sync instantly via Socket.IO and FCM push.",
+  "Built with Expo SDK 54 and React Native 0.81.5 using our consistent Navy & Purple design system, Plus Jakarta Sans typography, and encrypted SecureStore sessions.",
+  "Driver & Student Safety Shield combines Android Foreground Service GPS tracking, photo evidence uploads, and One-Tap SOS alerts connected directly to the Admin Portal.",
+  "Offline resilience and auto-retry queues prevent data or GPS ping loss during temporary network drops.",
 ];

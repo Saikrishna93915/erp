@@ -412,7 +412,7 @@ export default function PricingPage() {
                   className="h-auto w-full rounded-2xl object-cover shadow-2xl transition-transform duration-700 hover:scale-[1.02]"
                 />
 
-                {/* Floating Glassmorphism Cards */}
+                {/* Floating Feature Highlight Cards */}
                 <div className="absolute -left-3 top-5 hidden sm:flex items-center gap-2.5 rounded-2xl border border-purple-400/30 bg-navy-950/90 px-3.5 py-2 text-xs font-bold text-white shadow-lift backdrop-blur-md animate-float">
                   <span className="grid h-7 w-7 place-items-center rounded-xl bg-purple-500/25 text-purple-300">
                     <LayoutDashboard className="h-4 w-4" />

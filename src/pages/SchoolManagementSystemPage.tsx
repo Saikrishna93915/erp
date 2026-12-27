@@ -97,11 +97,20 @@ export default function SchoolManagementSystemPage() {
     {
       role: "Parents & Guardians",
       points: [
-        "Real-time school bus GPS tracking with delay alerts and estimated arrival times.",
-        "Direct mobile notifications whenever child enters or exits campus.",
-        "Transparent fee dues breakdown with secure one-click digital payments.",
+        "Real-time bus trip GPS updates, boarding notifications, and instant Emergency SOS safety alerts via FCM push.",
+        "Direct mobile notifications for attendance, homework, report cards, and floating Ask AI student queries.",
+        "Transparent fee ledger breakdown, downloadable receipts, and Admin-governed teacher messaging.",
       ],
       icon: Users,
+    },
+    {
+      role: "School Bus Drivers & Fleet Safety",
+      points: [
+        "Persistent Android background GPS foreground tracking with offline ping recovery across active routes.",
+        "Pre-trip vehicle safety checklists, fuel logs, student boarding attendance, and photo evidence reporting.",
+        "One-Tap Emergency SOS immediately sounds the Admin Control Center alert siren and notifies parents.",
+      ],
+      icon: Bus,
     },
   ];
 
@@ -112,7 +121,7 @@ export default function SchoolManagementSystemPage() {
     { title: "Exams & CCE Report Cards", desc: "CBSE/State board grading, marks entry, and tamper-proof cards.", icon: FileText },
     { title: "Student ID Cards & Studio", desc: "Drag-and-drop visual designer, photo cropping, and batch PVC print.", icon: IdCard },
     { title: "Inventory & School Store POS", desc: "Retail POS billing, uniform/book variants, and supplier GRN.", icon: Boxes },
-    { title: "Fleet GPS & Route Stops", desc: "Live school bus coordinates, driver rosters, and parent tracking.", icon: Bus },
+    { title: "Transport GPS & Emergency SOS", desc: "Persistent background GPS, One-Tap Driver SOS alerts, Admin siren & parent push.", icon: Bus },
     { title: "Human Resources & Payroll", desc: "Staff service books, automated payslips, and statutory deductions.", icon: Briefcase },
     { title: "Hostel & Room Allotment", desc: "Bed assignments, warden outing gate passes, and mess schedules.", icon: Building2 },
     { title: "Digital Library Circulation", desc: "ISBN barcode scanning, book issues/returns, and overdue fines.", icon: BookOpen },

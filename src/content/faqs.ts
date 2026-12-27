@@ -209,7 +209,14 @@ export const faqs: Faq[] = [
     category: "Features",
     question: "How do the AI features work?",
     answer:
-      "AI insights, IEP Buddy, and the parent assistant provide real-time narrative summaries, academic risk indicators, and automated remark drafting based on permitted school context.",
+      "Our floating Ask AI assistant (available across Mobile and Web ERP via authenticated /api/ai/chat powered by NVIDIA NIM) answers student, parent, and staff questions strictly from permitted timetable, attendance, exam, homework, fee, and notice records—never exposing API credentials on user devices.",
+  },
+  {
+    id: "transport-sos",
+    category: "Features",
+    question: "How do student transport safety and driver emergency SOS alerts work?",
+    answer:
+      "Drivers can trigger a One-Tap Emergency SOS alert directly from the Driver mobile app with live GPS coordinates and camera photo evidence. The Admin Portal Control Center immediately plays a repeating emergency alert tone, displays a pulsing incident banner, and pushes high-priority alerts via FCM and Socket.IO to the School Owner, Principal, Admin, and linked Parents—alongside continuous Android foreground-service GPS tracking during active trips.",
   },
   {
     id: "parent-access",
@@ -223,7 +230,7 @@ export const faqs: Faq[] = [
     category: "Mobile & desktop",
     question: "Is there a mobile app?",
     answer:
-      "Yes. Our cross-platform React Native mobile app supports all school roles: Admin, Principal, Teacher, Student, Parent, Cashier, and Bus Driver on Android and iOS.",
+      "Yes. Built with Expo SDK 54 and React Native 0.81.5, the IEP Schools companion app provides dedicated interfaces for Parents, Students, Teachers, and School Bus Drivers—including Firebase Cloud Messaging (FCM) push notifications, floating Ask AI support, smart messaging, persistent background trip GPS, and Driver Emergency SOS alerts.",
   },
   {
     id: "desktop",
@@ -244,7 +251,7 @@ export const faqs: Faq[] = [
     category: "Data & security",
     question: "How is the ERP secured?",
     answer:
-      "The ERP implements role-based access control, JWT sessions, bcrypt password hashing, login rate limiting, CSRF protection, server-side validation, secure HTTP headers and audit logs. These are engineering controls, not a third-party certification. Schools must also manage accounts, devices and provider credentials responsibly.",
+      "The ERP enforces strict schoolId multi-tenant database isolation, IDOR protection, role-based access control, JWT sessions, bcrypt password hashing, encrypted mobile SecureStore storage, login rate limiting, CSRF protection, server-side validation, secure HTTP headers, and immutable audit logs.",
   },
   {
     id: "data-location",

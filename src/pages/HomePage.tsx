@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import {
   ArrowRight,
   ArrowUpRight,
+  BellRing,
+  Bot,
   CalendarDays,
   CheckCircle2,
   Clock,
@@ -18,7 +20,10 @@ import {
   MemoryStick,
   MessageCircle,
   MonitorSmartphone,
+  Navigation,
+  Radio,
   Server,
+  ShieldAlert,
   ShieldCheck,
   Smartphone,
   Sparkles,
@@ -473,8 +478,185 @@ export default function HomePage() {
           </div>
 
           <p className="mx-auto mt-6 max-w-3xl text-center text-[11px] leading-5 text-slate-400">
-            Secure multi-platform synchronization across web portals, native mobile apps for Android & iOS, and high-speed desktop cashier companions.
+            Secure multi-platform synchronization across web portals, Expo SDK 54 mobile apps for Android & iOS, and high-speed desktop cashier companions.
           </p>
+        </div>
+      </Section>
+
+      {/* SAFETY SHIELD & LATEST PLATFORM UPGRADES */}
+      <Section tone="white" className="border-t border-purple-100 bg-gradient-to-b from-purple-50/40 via-white to-white">
+        <div className="container-x">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <SectionHeading
+              align="left"
+              eyebrow="Latest Safety & Technology Updates"
+              title={
+                <>
+                  Real-Time Student Safety Shield &{" "}
+                  <span className="text-gradient">Latest Platform Upgrades.</span>
+                </>
+              }
+              description="Built around real emergencies on the road and daily campus speed—combining Driver Emergency SOS, persistent Android background GPS, FCM push delivery, Ask AI, and strict multi-tenant security."
+            />
+            <Button to="/applications" variant="secondary" className="justify-self-start lg:shrink-0">
+              Explore Mobile & Safety Architecture
+              <ArrowRight className="h-4 w-4" />
+            </Button>
+          </div>
+
+          {/* Primary Student & Driver Emergency Safety Highlight */}
+          <Reveal className="mt-10">
+            <div className="overflow-hidden rounded-[1.85rem] border border-rose-200/80 bg-white shadow-card">
+              <div className="grid lg:grid-cols-[1.05fr_0.95fr]">
+                <div className="bg-gradient-to-br from-navy-950 via-navy-900 to-purple-950 p-7 text-white sm:p-9">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-rose-400/35 bg-rose-500/20 px-3.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.16em] text-rose-200">
+                    <ShieldAlert className="h-3.5 w-3.5 text-rose-300" />
+                    Student & Driver Transport Security
+                  </span>
+                  <h3 className="mt-4 text-2xl font-extrabold tracking-tight sm:text-3xl">
+                    When Anything Unexpected Happens on a Bus Route, Every Second Counts.
+                  </h3>
+                  <p className="mt-3 text-sm leading-6 text-white/75">
+                    Our integrated Driver Emergency SOS & Background GPS system connects the Driver Mobile App directly to your School Admin Control Center, Owner, Principal, and linked Parents in real time—so help and communication start immediately.
+                  </p>
+                  <div className="mt-6 grid gap-3 sm:grid-cols-2">
+                    {[
+                      {
+                        icon: ShieldAlert,
+                        title: "One-Tap Driver SOS + Photo Proof",
+                        text: "Driver sends emergency reason, live GPS pin & camera evidence straight from the trip screen.",
+                      },
+                      {
+                        icon: BellRing,
+                        title: "Admin Siren & Pulsing Banner",
+                        text: "Web Control Center triggers a repeating emergency alert tone, live banner & step-by-step resolution.",
+                      },
+                      {
+                        icon: Navigation,
+                        title: "Persistent Background GPS",
+                        text: "Android Foreground Service tracks active trips reliably with offline ping queuing & retry recovery.",
+                      },
+                      {
+                        icon: Radio,
+                        title: "Instant Parent & Owner Push",
+                        text: "High-priority FCM & Socket.IO alerts notify parents & leadership—even overriding quiet hours.",
+                      },
+                    ].map((item) => (
+                      <div
+                        key={item.title}
+                        className="rounded-2xl border border-white/10 bg-white/[0.06] p-3.5"
+                      >
+                        <div className="flex items-center gap-2 text-xs font-extrabold text-white">
+                          <item.icon className="h-4 w-4 shrink-0 text-amber-300" />
+                          <span>{item.title}</span>
+                        </div>
+                        <p className="mt-1.5 text-[11px] leading-4 text-white/70">{item.text}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="flex flex-col justify-between bg-slate-50/70 p-7 sm:p-9">
+                  <div>
+                    <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-purple-700">
+                      End-to-End Safety Workflow
+                    </p>
+                    <h4 className="mt-1.5 text-lg font-extrabold text-navy-900">
+                      How Driver, School & Parents Stay Protected
+                    </h4>
+                    <ol className="mt-5 space-y-3.5">
+                      {[
+                        {
+                          step: "01",
+                          title: "Pre-Trip Checklists & Boarding Attendance",
+                          desc: "Driver completes vehicle safety checks, starts the trip under Foreground GPS, and marks student boarding/drop status.",
+                        },
+                        {
+                          step: "02",
+                          title: "One-Tap Emergency SOS Trigger",
+                          desc: "If a breakdown, medical emergency or road incident happens, Driver triggers SOS with exact coordinates and optional photo evidence.",
+                        },
+                        {
+                          step: "03",
+                          title: "Admin Emergency Siren & Push Cascade",
+                          desc: "Admin & Transport portals play an emergency alert sound with bus/driver details while FCM + Socket.IO alert Owner and assigned Parents.",
+                        },
+                        {
+                          step: "04",
+                          title: "Acknowledge, Dispatch & Resolve",
+                          desc: "Authorized staff track support dispatch and mark the SOS resolved with a full immutable audit trail.",
+                        },
+                      ].map((flow) => (
+                        <li key={flow.step} className="flex items-start gap-3 rounded-2xl border border-slate-200/80 bg-white p-3.5 shadow-2xs">
+                          <span className="grid h-7 w-7 shrink-0 place-items-center rounded-xl bg-purple-600 text-[11px] font-extrabold text-white">
+                            {flow.step}
+                          </span>
+                          <div>
+                            <p className="text-xs font-extrabold text-navy-900">{flow.title}</p>
+                            <p className="mt-0.5 text-[11px] leading-5 text-slate-500">{flow.desc}</p>
+                          </div>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                  <div className="mt-5 flex flex-wrap gap-3">
+                    <Button to="/features?module=transport#interactive-explorer-panel" variant="primary" size="sm">
+                      Explore Transport Safety Module
+                      <ArrowRight className="h-4 w-4" />
+                    </Button>
+                    <Button to="/portals?role=driver" variant="secondary" size="sm">
+                      View Driver Portal
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+
+          {/* 4 Technology & Feature Upgrade Cards */}
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                icon: Smartphone,
+                tag: "Expo SDK 54 · RN 0.81.5",
+                title: "Unified Mobile App Suite",
+                text: "Redesigned Parent, Student, Teacher & Driver apps with clean Navy-Purple cards, Plus Jakarta Sans, interactive timetables, syllabus roadmaps & offline resilience.",
+              },
+              {
+                icon: BellRing,
+                tag: "FCM + Socket.IO",
+                title: "Central Notification Engine",
+                text: "Real-time Android & Web alerts for attendance absences, bus boarding, fee receipts & SOS emergencies with retry jobs, quiet hours & deep-link navigation.",
+              },
+              {
+                icon: Bot,
+                tag: "NVIDIA NIM Gateway",
+                title: "Floating Ask AI Assistant",
+                text: "Global Ask AI button across Student, Parent & Teacher screens answers questions directly from live timetables, attendance, marks, and dues via server-side APIs.",
+              },
+              {
+                icon: ShieldCheck,
+                tag: "RBAC · Multi-Tenant",
+                title: "Admin Governance & Security",
+                text: "Strict schoolId tenant isolation, Super Admin 13-tab Control Center, Smart Contact Search with Admin Messaging Permissions, and real database backup accounting.",
+              },
+            ].map((card, idx) => (
+              <Reveal key={card.title} delay={idx * 50} className="animate-fade-up">
+                <div className="flex h-full flex-col rounded-[1.5rem] border border-border bg-white p-5 shadow-card">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="grid h-10 w-10 place-items-center rounded-2xl bg-purple-50 text-purple-700">
+                      <card.icon className="h-5 w-5" />
+                    </span>
+                    <span className="rounded-full border border-purple-200 bg-purple-50 px-2.5 py-0.5 text-[10px] font-bold text-purple-700">
+                      {card.tag}
+                    </span>
+                  </div>
+                  <h3 className="mt-4 text-sm font-extrabold text-navy-900">{card.title}</h3>
+                  <p className="mt-2 text-xs leading-5 text-slate-500">{card.text}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </Section>
 

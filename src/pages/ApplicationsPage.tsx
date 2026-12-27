@@ -85,8 +85,8 @@ export default function ApplicationsPage() {
           >
             <SectionHeading
               eyebrow="Three surfaces"
-              title="Web today, mobile for supported roles, desktop planned"
-              description="The ERP is not a single app stretched across every device. Each surface has a defined role and a clear availability status."
+              title="Web ERP, Expo Mobile Suite & Windows Finance — All Connected"
+              description="Every workspace shares one real-time API and multi-tenant database. Each role receives screens engineered specifically for their daily responsibilities and safety workflows."
             />
           </motion.div>
 
@@ -256,8 +256,8 @@ export default function ApplicationsPage() {
           >
             <SectionHeading
               eyebrow="Role availability"
-              title="Who gets a mobile experience?"
-              description="The app supports seven roles. Admin, finance and accountant remain web-only, and only the parent app is included on the Free plan."
+              title="Complete Role Access Across Web & Mobile"
+              description="Every school stakeholder operates with strict tenant isolation—including redesigned mobile apps for Parents, Students, Teachers, and School Bus Drivers."
             />
           </motion.div>
           
@@ -306,8 +306,7 @@ export default function ApplicationsPage() {
             ))}
           </motion.div>
           <p className="mt-4 text-center text-[11px] leading-5 text-ink/60">
-            Driver has mobile access for trip operations. Transport manager duties
-            are performed in the admin web workspace.
+            Driver Mobile App includes persistent Android background GPS tracking, vehicle checklists, photo evidence uploads & One-Tap Emergency SOS connected to the Web Admin Control Center.
           </p>
         </div>
       </Section>
@@ -322,9 +321,9 @@ export default function ApplicationsPage() {
           >
             <SectionHeading
               align="left"
-              eyebrow="Requirements"
-              title="What the school needs to run it"
-              description="The platform is browser-based and online. There is no offline mode, and mobile distribution is arranged during onboarding."
+              eyebrow="Technology & Safety Foundation"
+              title="Modern Mobile Architecture & Offline Recovery"
+              description="Built on Expo SDK 54, React Native 0.81.5, Socket.IO, and Firebase Cloud Messaging (FCM)—with durable GPS queuing and encrypted session storage."
             />
             <div className="mt-6 space-y-3">
               {accessNotes.map((note, idx) => (
